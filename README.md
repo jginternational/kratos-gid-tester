@@ -52,6 +52,7 @@ Environment variables (`-e NAME=value`):
 |---|---|
 | `CASES` | Comma-separated case names or ids to run (default: all). |
 | `TAGS` | Comma-separated tags; runs the cases that have any of them (e.g. `DEM,Fluid`). |
+| `KEEP_PROBLEMTYPE_LAUNCHERS` | `1` to run Kratos through the problemtype's own `exec/pip_gids_python.unix.bat` instead of replacing it with `scripts/dockerlauncher.bat`. Use it when changing the launchers. |
 | `MAXPROCESS` | Cases run in parallel (default 4 from `preferences_docker.xml`). Use `1` for a stable baseline: the `_calculate` batches kill Kratos after 10 s, so under load they can fail without a real error. |
 
 Example, two cases one at a time:

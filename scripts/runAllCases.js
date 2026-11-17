@@ -6,6 +6,8 @@
 //   TAGS              comma-separated tags; runs cases having any of them
 //   MAXPROCESS        number of cases run in parallel (default: project preference)
 //   OUTPUT_DIR        where results go (default: <repo>/output)
+//   KEEP_PROBLEMTYPE_LAUNCHERS=1  (Linux) do not replace exec/pip_gids_python.unix.bat
+//                     with scripts/dockerlauncher.bat, to test the problemtype's own launcher
 //
 // Outputs in OUTPUT_DIR:
 //   results.xml       xunit report from the tester
@@ -41,6 +43,7 @@ function loadCases() {
             id: c.$.id,
             name: c.name[0],
             batch: c.batch ? c.batch[0] : '',
+            fail_accepted: c.$.fail_accepted === '1',
             tags: (c.tags ? c.tags[0] : '').split(/\s+/).filter(t => t),
             checks: c.check && c.check[0] ? Object.values(c.check[0]).map(v => v[0]) : [],
         }));
@@ -71,7 +74,9 @@ function selectCases(cases) {
 }
 
 function testerCommand(selected) {
-    let cmd = '';
+    // The tester runs -eval as 'uplevel #0 eval $code': the extra eval only applies up to the
+    // first ';' and would strip the braces of the case list, so start with a harmless command.
+    let cmd = 'set ::runner 1; ';
     if (process.env.MAXPROCESS) cmd += `tester::set_preference maxprocess ${parseInt(process.env.MAXPROCESS)}; `;
     cmd += selected ? `tester::run {${selected.map(c => c.id).join(' ')}} 0; ` : 'tester::run_all; ';
     return cmd + 'tester::exit';
@@ -157,8 +162,10 @@ function tail(file, bytes = 3000) {
 }
 
 function collectModel(tmp_folder, case_name) {
-    const model = { files: [], err_tail: null, info_tail: null };
+    const model = { files: [], err_tail: null, info_tail: null, messages: null };
     if (!tmp_folder) return model;
+    // GiD 'W' messages captured by the hook at the top of each .bch
+    model.messages = tail(path.join(tmp_folder, `${case_name}.messages.txt`), 4000);
     const src = path.join(tmp_folder, `${case_name}.gid`);
     if (!fs.existsSync(src)) return model;
     const dst = path.join(output_dir, 'models', case_name);
@@ -187,7 +194,7 @@ function writeReport(cases, selected, t_start, exit_code) {
         const case_runs = runs.filter(r => r.id === c.id);
         const last = [...case_runs].reverse().find(r => r.code !== null);
         const notes = case_runs.filter(r => r.code === null).map(r => r.note);
-        const status = last ? (RESULT_CODES[last.code] || `code ${last.code}`) : 'not run';
+        const status = last ? (RESULT_CODES[last.code] || `code ${last.code}`) : (c.fail_accepted && !selected ? 'skipped' : 'not run');
         return {
             name: c.name, id: c.id, status,
             time: last ? last.time : null,
@@ -203,15 +210,17 @@ function writeReport(cases, selected, t_start, exit_code) {
     fs.writeFileSync(path.join(output_dir, 'summary.json'), JSON.stringify({ tmp_folder, gid_exit_code: exit_code, unknown_ids: unknown, results }, null, 2));
 
     const count = s => results.filter(r => r.status === s).length;
-    let md = `# Tester summary\n\n${results.length} cases: ${count('ok')} ok, ${results.length - count('ok')} not ok. GiD exit code ${exit_code}.\n\n`;
+    let md = `# Tester summary\n\n${results.length} cases: ${count('ok')} ok, ${count('skipped')} skipped (fail_accepted), ${results.length - count('ok') - count('skipped')} not ok. GiD exit code ${exit_code}.\n\n`;
     md += '| Case | Status | Time (s) |\n|---|---|---|\n';
-    for (const r of results) md += `| ${r.name} | ${r.status} | ${r.time ?? ''} |\n`;
-    for (const r of results.filter(r => r.status !== 'ok')) {
+    for (const r of results) md += `| ${r.name} | ${r.status}${r.tcl_error ? ' (Tcl error)' : ''} | ${r.time ?? ''} |\n`;
+    // Also detail cases that passed their checks but raised a Tcl error
+    for (const r of results.filter(r => (r.status !== 'ok' && r.status !== 'skipped') || r.tcl_error)) {
         md += `\n## ${r.name} — ${r.status}\n\n`;
         if (r.tcl_error) md += `Tcl error:\n\n\`\`\`\n${r.tcl_error}\n\`\`\`\n\n`;
         if (r.failed_checks) md += `Failed checks: \`${r.failed_checks.slice(0, 1500)}\`\n\n`;
         if (r.notes.length) md += `Tester notes: ${r.notes.join('; ')}\n\n`;
-        if (r.model.files.length) md += `Files: ${r.model.files.map(f => `${f.name} (${f.size})`).join(', ')}\n\n`;
+        if (r.model.messages) md += `GiD messages (W):\n\n\`\`\`\n${r.model.messages}\n\`\`\`\n\n`;
+        if (r.model.files.length) md += `Files:${r.model.files.map(f => `${f.name} (${f.size})`).join(', ')}\n\n`;
         else md += 'No model folder was produced.\n\n';
         if (r.model.err_tail) md += `.err (tail):\n\n\`\`\`\n${r.model.err_tail}\n\`\`\`\n\n`;
         if (r.model.info_tail) md += `.info (tail):\n\n\`\`\`\n${r.model.info_tail}\n\`\`\`\n\n`;
@@ -233,7 +242,8 @@ function replaceLaunchBat() {
 function main() {
     const cases = loadCases();
     const selected = selectCases(cases);
-    if (!is_windows) replaceLaunchBat();
+    // KEEP_PROBLEMTYPE_LAUNCHERS=1 tests the problemtype's own exec/*.unix.bat
+    if (!is_windows && process.env.KEEP_PROBLEMTYPE_LAUNCHERS !== '1') replaceLaunchBat();
 
     fsExtra.emptyDirSync(log_dir);
     fsExtra.ensureDirSync(output_dir);
@@ -252,9 +262,10 @@ function main() {
     gid.on('close', code => {
         gid_log.end();
         const results = writeReport(cases, selected, t_start, code);
-        const bad = results.filter(r => r.status !== 'ok');
-        console.log(`\n${results.length - bad.length}/${results.length} ok. Report: ${path.join(output_dir, 'summary.md')}`);
+        const bad = results.filter(r => r.status !== 'ok' && r.status !== 'skipped');
+        console.log(`\n${results.length - bad.length}/${results.length} ok or skipped. Report: ${path.join(output_dir, 'summary.md')}`);
         bad.forEach(r => console.log(`  ${r.status.padEnd(9)} ${r.name}${r.tcl_error ? ' (Tcl error)' : ''}`));
+        results.filter(r => r.status === 'ok' && r.tcl_error).forEach(r => console.log(`  ok with Tcl error: ${r.name}`));
         process.exit(bad.length ? 1 : 0);
     });
 }

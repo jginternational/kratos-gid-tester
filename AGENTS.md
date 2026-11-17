@@ -33,6 +33,8 @@ A batch file (`batchs/Fluid/fluid_2d_cylinderinflow_calculate.bch`):
 ```
 *****tcl file delete -force "[tester::get_tmp_folder]/<name>.gid"
 MEscape Data Defaults ProblemType kratos escape
+*****tcl set ::tester_messages_file "[tester::get_tmp_folder]/<name>.messages.txt"
+*****tcl source "[tester::get_preference basecasesdir]/scripts/capture_messages.tcl"
 *****tcl Kratos::Quicktest <App> <2D|3D> ::<App>::examples::<Example>::Init
 *****tcl MeshGenerationOKDo DefaultSize
 MEscape Files SaveAs "[tester::get_tmp_folder]/<name>" escape
@@ -59,6 +61,8 @@ Its entry in `xmls/tester_cases.xml`:
 ```
 
 Conventions:
+- The two lines after loading the problemtype copy every GiD `W` message to `<name>.messages.txt` (shown in `output/summary.md`). Keep them in every batch: many write errors are only reported with `W`. The tester runs `subst` on each batch line, so put any Tcl that uses `$`, `[]` or braces in a script under `scripts/` and `source` it, as these lines do.
+- To test another launch mode, `set ::tester_launch_mode "External python"` and source `scripts/set_launch_mode.tcl` before the example, and restore `"Default"` at the end (preferences persist between cases). See `structural_2d_highrisebuilding_externalpython_calculate`.
 - Case name = batch file name = model name: `<app>_<2d|3d>_<example>_<write|calculate>`.
 - `*_write` only writes the input files; `*_calculate` also runs Kratos.
 - `Kratos::Quicktest` (defined in GiDInterface `kratos.gid`) is the bridge into the problemtype: it activates the app and dimension and calls the example's `Init`. Renaming an example proc in GiDInterface breaks its case here.
@@ -75,11 +79,11 @@ Conventions:
 
 ## Coverage (as of 2026-11)
 
-Covered apps: Fluid, EmbeddedFluid, FSI, ConvectionDiffusion, Buoyancy, ConjugateHeatTransfer, Structural, Dam, MPM, PotentialFluid, DEM, CDEM, SwimmingDEM/FluidDEM, PfemFluid.
+Covered apps: Fluid, EmbeddedFluid, FSI, ConvectionDiffusion, Buoyancy, ConjugateHeatTransfer, Structural, Dam, MPM, PotentialFluid, DEM, CDEM, SwimmingDEM/FluidDEM, PfemFluid, and with `_write` cases only: GeoMechanics, DEMPFEM, PfemThermic, PfemMelting, FreeSurface, CompressibleFluid, ShallowWater.
 
-Not covered: GeoMechanics, DEMPFEM, PfemThermic, PfemMelting, FreeSurface, CompressibleFluid, ShallowWater, StenosisWizard, Stent, MdpaGenerator.
+Not covered: StenosisWizard, Stent, MdpaGenerator (no examples).
 
-Only the default launch mode (GiD's own python) is exercised. In Docker, `pip_gids_python.unix.bat` is replaced by `scripts/dockerlauncher.bat`, so the problemtype's own Linux launch scripts are never run.
+Launch modes: `structural_2d_highrisebuilding_externalpython_calculate` covers "External python"; the rest use "Default". By default the runner replaces `pip_gids_python.unix.bat` with `scripts/dockerlauncher.bat`, so the problemtype's own Linux launcher only runs with `KEEP_PROBLEMTYPE_LAUNCHERS=1` (it needs the GiDInterface fixes of branch `fix/audit-bugs`; make it the default once they are in master).
 
 Batch files present but not registered in `tester_cases.xml`: `FSI/fsi_3d_mok_{write,calculate}.bch`, `PfemFluid/pfemfluid_2d_{dambreakfsi,waterdambreak}_write.bch`.
 

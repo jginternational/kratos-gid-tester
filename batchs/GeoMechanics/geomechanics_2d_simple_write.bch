@@ -1,0 +1,10 @@
+*****tcl file delete -force "[tester::get_tmp_folder]/geomechanics_2d_simple_write.gid"
+MEscape Data Defaults ProblemType kratos escape
+*****tcl set ::tester_messages_file "[tester::get_tmp_folder]/geomechanics_2d_simple_write.messages.txt"
+*****tcl source "[tester::get_preference basecasesdir]/scripts/capture_messages.tcl"
+*****tcl Kratos::Quicktest GeoMechanics 2D ::GeoMechanics::examples::Simple::Init
+*****tcl MeshGenerationOKDo DefaultSize
+MEscape Files SaveAs "[tester::get_tmp_folder]/geomechanics_2d_simple_write" escape
+MEscape Files WriteCalcFile
+Mescape Files Save
+escape

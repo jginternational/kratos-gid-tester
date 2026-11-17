@@ -1,0 +1,10 @@
+*****tcl file delete -force "[tester::get_tmp_folder]/shallowwater_2d_hydraulicjump_write.gid"
+MEscape Data Defaults ProblemType kratos escape
+*****tcl set ::tester_messages_file "[tester::get_tmp_folder]/shallowwater_2d_hydraulicjump_write.messages.txt"
+*****tcl source "[tester::get_preference basecasesdir]/scripts/capture_messages.tcl"
+*****tcl Kratos::Quicktest ShallowWater 2D ::ShallowWater::examples::HydraulicJump::Init
+*****tcl MeshGenerationOKDo DefaultSize
+MEscape Files SaveAs "[tester::get_tmp_folder]/shallowwater_2d_hydraulicjump_write" escape
+MEscape Files WriteCalcFile
+Mescape Files Save
+escape
