@@ -33,6 +33,8 @@ For the structure of the repo and how to add cases, see [AGENTS.md](./AGENTS.md)
 
 The runner wipes `project/kratos x64.tester/logfiles/`, runs the cases, prints the failing ones and exits with code `1` if any case failed (`0` otherwise). See [Output](#output). The `CASES`, `TAGS` and `MAXPROCESS` variables described in Option B also work locally, e.g. `set CASES=fluid_2d_cylinderinflow_write`.
 
+Cases marked `fail_accepted="1"` that have no result are reported as skipped and do not cause failure. When explicitly run, their actual result is reported.
+
 ### Tester window
 
 `scripts/open-window.bat` opens the tester GUI on this project, where you can filter by tag, run individual cases and see their history. Adjust its paths first.
