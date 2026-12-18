@@ -41,6 +41,7 @@ function loadCases() {
             id: c.$.id,
             name: c.name[0],
             batch: c.batch ? c.batch[0] : '',
+            fail_accepted: c.$.fail_accepted === '1',
             tags: (c.tags ? c.tags[0] : '').split(/\s+/).filter(t => t),
             checks: c.check && c.check[0] ? Object.values(c.check[0]).map(v => v[0]) : [],
         }));
@@ -187,7 +188,8 @@ function writeReport(cases, selected, t_start, exit_code) {
         const case_runs = runs.filter(r => r.id === c.id);
         const last = [...case_runs].reverse().find(r => r.code !== null);
         const notes = case_runs.filter(r => r.code === null).map(r => r.note);
-        const status = last ? (RESULT_CODES[last.code] || `code ${last.code}`) : 'not run';
+        // tester::run_all filters fail_accepted cases, so not running them is expected.
+        const status = last ? (RESULT_CODES[last.code] || `code ${last.code}`) : (c.fail_accepted ? 'skipped' : 'not run');
         return {
             name: c.name, id: c.id, status,
             time: last ? last.time : null,
@@ -203,10 +205,10 @@ function writeReport(cases, selected, t_start, exit_code) {
     fs.writeFileSync(path.join(output_dir, 'summary.json'), JSON.stringify({ tmp_folder, gid_exit_code: exit_code, unknown_ids: unknown, results }, null, 2));
 
     const count = s => results.filter(r => r.status === s).length;
-    let md = `# Tester summary\n\n${results.length} cases: ${count('ok')} ok, ${results.length - count('ok')} not ok. GiD exit code ${exit_code}.\n\n`;
+    let md = `# Tester summary\n\n${results.length} cases: ${count('ok')} ok, ${count('skipped')} skipped (fail_accepted), ${results.length - count('ok') - count('skipped')} not ok. GiD exit code ${exit_code}.\n\n`;
     md += '| Case | Status | Time (s) |\n|---|---|---|\n';
     for (const r of results) md += `| ${r.name} | ${r.status} | ${r.time ?? ''} |\n`;
-    for (const r of results.filter(r => r.status !== 'ok')) {
+    for (const r of results.filter(r => r.status !== 'ok' && r.status !== 'skipped')) {
         md += `\n## ${r.name} — ${r.status}\n\n`;
         if (r.tcl_error) md += `Tcl error:\n\n\`\`\`\n${r.tcl_error}\n\`\`\`\n\n`;
         if (r.failed_checks) md += `Failed checks: \`${r.failed_checks.slice(0, 1500)}\`\n\n`;
@@ -252,8 +254,9 @@ function main() {
     gid.on('close', code => {
         gid_log.end();
         const results = writeReport(cases, selected, t_start, code);
-        const bad = results.filter(r => r.status !== 'ok');
-        console.log(`\n${results.length - bad.length}/${results.length} ok. Report: ${path.join(output_dir, 'summary.md')}`);
+        const bad = results.filter(r => r.status !== 'ok' && r.status !== 'skipped');
+        const skipped = results.filter(r => r.status === 'skipped').length;
+        console.log(`\n${results.length - bad.length - skipped}/${results.length} ok, ${skipped} skipped. Report: ${path.join(output_dir, 'summary.md')}`);
         bad.forEach(r => console.log(`  ${r.status.padEnd(9)} ${r.name}${r.tcl_error ? ' (Tcl error)' : ''}`));
         process.exit(bad.length ? 1 : 0);
     });
