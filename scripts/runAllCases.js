@@ -30,6 +30,7 @@ const is_windows = process.platform === 'win32';
 
 const RESULT_CODES = { '-3': 'pending', '-2': 'running', '-1': 'untested', '0': 'ok', '1': 'fail', '2': 'crash', '3': 'timeout', '4': 'maxmemory', '5': 'userstop', '6': 'random' };
 const MAX_COPY_BYTES = 20 * 1024 * 1024;
+const MAX_CONSOLE_LINES = 40;
 const SKIP_COPY_EXT = ['.msh', '.bin', '.res', '.lst', '.vtk', '.h5', '.ico', '.ini'];
 
 function loadCases() {
@@ -223,6 +224,23 @@ function writeReport(cases, selected, t_start, exit_code) {
     return results;
 }
 
+// Why a case failed, for the console: in CI the container is deleted after the run, and summary.md with it
+function printFailure(r) {
+    console.log(`  ${r.status.padEnd(9)} ${r.name}${r.tcl_error ? ' (Tcl error)' : ''}`);
+    const show = (title, text) => {
+        if (!text || !text.trim()) return;
+        const lines = text.trim().split(/\r?\n/);
+        console.log(`    ${title}:`);
+        lines.slice(0, MAX_CONSOLE_LINES).forEach(l => console.log(`      ${l}`));
+        if (lines.length > MAX_CONSOLE_LINES) console.log(`      ... (${lines.length - MAX_CONSOLE_LINES} more lines)`);
+    };
+    show('Tcl error', r.tcl_error);
+    show('Failed checks', r.failed_checks);
+    show('Tester notes', r.notes.join('\n'));
+    show('Files', r.model.files.map(f => `${f.name} (${f.size})`).join(', '));
+    show('.err (tail)', r.model.err_tail);
+}
+
 function replaceLaunchBat() {
     // In Docker, run Kratos with GiD's python through our own launcher
     const source = path.join(repo_dir, 'scripts', 'dockerlauncher.bat');
@@ -257,7 +275,7 @@ function main() {
         const bad = results.filter(r => r.status !== 'ok' && r.status !== 'skipped');
         const skipped = results.filter(r => r.status === 'skipped').length;
         console.log(`\n${results.length - bad.length - skipped}/${results.length} ok, ${skipped} skipped. Report: ${path.join(output_dir, 'summary.md')}`);
-        bad.forEach(r => console.log(`  ${r.status.padEnd(9)} ${r.name}${r.tcl_error ? ' (Tcl error)' : ''}`));
+        bad.forEach(printFailure);
         process.exit(bad.length ? 1 : 0);
     });
 }
