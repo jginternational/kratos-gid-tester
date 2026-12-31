@@ -1,6 +1,6 @@
 {
     "name": "kratostester",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "description": "GiD Tester project for Kratos Problemtype",
     "main": "scripts/runAllCases.js",
     "scripts": {
