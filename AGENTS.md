@@ -63,7 +63,8 @@ Conventions:
 - `*_write` only writes the input files; `*_calculate` also runs Kratos.
 - `Kratos::Quicktest` (defined in GiDInterface `kratos.gid`) is the bridge into the problemtype: it activates the app and dimension and calls the example's `Init`. Renaming an example proc in GiDInterface breaks its case here.
 - The `id` is the uppercase **MD5 of the `<batch>` path** (e.g. `md5("batchs/Fluid/fluid_2d_cylinderinflow_write.bch")`). The tester computes it that way, so any other value is ignored and the case cannot be found by its xml id. `runAllCases.js` warns about mismatches.
-- Cases with `fail_accepted="1"` are skipped by `tester::run_all` (`filter_fail_accepted`), so CI never runs them: today the PotentialFluid and EmbeddedFluid cases and `mpm_2d_fallingsandball_calculate`. Run them explicitly with `CASES=...`.
+- Cases with `fail_accepted="1"` are skipped by `tester::run_all` (`filter_fail_accepted`), so CI never runs them. Run them explicitly with `CASES=...`. Newer ones say why in `<help>` (`Known failure: ...`); remove the attribute when the cause is fixed. See "Known failures" below.
+- Examples with quadratic elements (e.g. `LidDrivenCavity`, P2P1) need `*****tcl GiD_Set Model(QuadraticType) 1` before meshing. Without it the problemtype cancels the mesh.
 - Escape `<`/`>` in checks as `&lt;`/`&gt;`.
 - Checks are only file-size thresholds today. Prefer adding a check on content (e.g. a `grep` of the `.mdpa` or `ProjectParameters.json`) when a fix needs to be pinned down.
 
@@ -73,15 +74,43 @@ Conventions:
 3. If it introduces a new app tag, add it to `filter_tags_value` in both `project/kratos x64.tester/config/preferences*.xml`.
 4. Run it locally (see README) before committing.
 
-## Coverage (as of 2026-11)
+## Coverage (as of 2026-12)
 
-Covered apps: Fluid, EmbeddedFluid, FSI, ConvectionDiffusion, Buoyancy, ConjugateHeatTransfer, Structural, Dam, MPM, PotentialFluid, DEM, CDEM, SwimmingDEM/FluidDEM, PfemFluid.
+Covered apps: Fluid, EmbeddedFluid, FSI, ConvectionDiffusion, Buoyancy, ConjugateHeatTransfer, Structural, Dam, MPM, PotentialFluid, DEM, CDEM, SwimmingDEM/FluidDEM, PfemFluid, CompressibleFluid, ShallowWater. With `_write` cases only: FreeSurface, GeoMechanics, PfemMelting. Only with `fail_accepted` cases: PfemThermic, DEMPFEM.
 
-Not covered: GeoMechanics, DEMPFEM, PfemThermic, PfemMelting, FreeSurface, CompressibleFluid, ShallowWater, StenosisWizard, Stent, MdpaGenerator.
+Not covered: StenosisWizard, Stent, MdpaGenerator (they have no examples) and the ShallowWater `Waves` example (unfinished, its script is not in `app.json`).
+
+### Known failures (`fail_accepted`)
+
+There are two kinds. Do not treat the first one as a bug of the problemtype.
+
+**Kratos application not in pip.** `pip install KratosMultiphysics[all]` (Docker and CI) does not install every application, so these can only calculate with a compiled Kratos:
+
+| Kratos application missing in pip | Apps | Cases |
+|---|---|---|
+| `CompressiblePotentialFlowApplication` | PotentialFluid | `potentialfluid_*_calculate`: `fail_accepted` |
+| `PfemFluidDynamicsApplication` | PfemFluid, PfemThermic, DEMPFEM (also needs `SwimmingDEMApplication`) | `pfemfluid_*_calculate` only check the files written; the other two have no `_calculate` |
+| `FreeSurfaceApplication` | FreeSurface | no `_calculate` |
+| `PfemMeltingApplication` | PfemMelting | no `_calculate` |
+
+`_write` cases do not run Kratos, so a missing application never explains a `_write` failure.
+
+**Real failures** (the application is installed, or Kratos is not run):
+
+| Cases | Cause |
+|---|---|
+| `pfemthermic_2d_*_write` (6), `dempfem_3d_innersphere_write` | GiDInterface master; fixed in its branch `fix/audit-bugs`. Enable them when it is merged. |
+| `conjugateheattransfer_2d_heatedsquare_calculate` | The example applies `Outlet`, a line condition, to a point, so its geometry is missing in the mdpa. Fixed in the GiDInterface branch `fix/example-calculations`. Enable it when it is merged. |
+| `mpm_2d_cantileverbeam_calculate` | Typo in the example: `OutputControlType` is `wtep`. Fixed in the GiDInterface branch `fix/example-calculations`. Enable it when it is merged. |
+| `mpm_2d_staticcantileverbeam_calculate` | `VELOCITY` is written as output of a Static analysis, and Kratos only has it in the dynamic solvers. Fixed in the GiDInterface branch `fix/example-calculations`. Enable it when it is merged. |
+| `geomechanics_2d_simple_calculate` | The multistage `ProjectParameters.json` does not match `MainKratos.py` (it reads `stages.<stage>.analysis_stage`, written inside `stage_settings`) nor Kratos 10.4.3 (the `staged_geo_mechanics_analysis` module and the orchestrator name do not exist, and the solver settings are the Structural ones). |
+| `structural_{2d,3d}_trusscantilever_write` | Bug of GiD, not of the problemtype: it crashes at random when it meshes lines of a group in parallel. Seen in GiD 17.1 to 17.5 (the image has 17.2.0-IR), not in 18.0 and 18.2. With `OMP_THREAD_LIMIT=1` it does not crash in Linux. |
+
+`embeddedfluid_3d_cylinderinflow_{write,calculate}` and `mpm_2d_fallingsandball_calculate` are also `fail_accepted`, but they passed when run on their own in 2026-11.
 
 Only the default launch mode (GiD's own python) is exercised. In Docker, `pip_gids_python.unix.bat` is replaced by `scripts/dockerlauncher.bat`, so the problemtype's own Linux launch scripts are never run.
 
-Batch files present but not registered in `tester_cases.xml`: `FSI/fsi_3d_mok_{write,calculate}.bch`, `PfemFluid/pfemfluid_2d_{dambreakfsi,waterdambreak}_write.bch`.
+Batch files present but not registered in `tester_cases.xml`: `FSI/fsi_3d_mok_{write,calculate}.bch` (writing takes about 100 s).
 
 ## Versioning
 

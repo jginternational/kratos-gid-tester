@@ -1,0 +1,8 @@
+*****tcl file delete -force "[tester::get_tmp_folder]/dempfem_3d_innersphere_write.gid"
+MEscape Data Defaults ProblemType kratos escape 
+*****tcl Kratos::Quicktest DEMPFEM 3D ::DEMPFEM::examples::InnerSphere::Init
+*****tcl MeshGenerationOKDo DefaultSize
+MEscape Files SaveAs "[tester::get_tmp_folder]/dempfem_3d_innersphere_write" escape
+MEscape Files WriteCalcFile
+Mescape Files Save
+escape
