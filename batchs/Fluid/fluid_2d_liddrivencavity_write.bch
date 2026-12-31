@@ -1,0 +1,9 @@
+*****tcl file delete -force "[tester::get_tmp_folder]/fluid_2d_liddrivencavity_write.gid"
+MEscape Data Defaults ProblemType kratos escape 
+*****tcl Kratos::Quicktest Fluid 2D ::Fluid::examples::LidDrivenCavity::Init
+*****tcl GiD_Set Model(QuadraticType) 1
+*****tcl MeshGenerationOKDo DefaultSize
+MEscape Files SaveAs "[tester::get_tmp_folder]/fluid_2d_liddrivencavity_write" escape
+MEscape Files WriteCalcFile
+Mescape Files Save
+escape

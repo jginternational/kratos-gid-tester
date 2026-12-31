@@ -266,7 +266,7 @@
   </case>
   <case branch_require="developer" id="7A6622D2B7D6EF92929F2C2AE43F5778" fail_accepted="1">
     <batch>batchs/PotentialFluid/potentialfluid_2d_NACA0012_calculate.bch</batch>
-    <help>only export file, without calculate, and using developer kratos version</help>
+    <help>calculate test. Known failure: pip does not install the Kratos application it needs (CompressiblePotentialFlowApplication), it needs a compiled Kratos</help>
     <name>potentialfluid_2d_NACA0012_calculate</name>
     <owner>fjgarate@cimne.upc.edu</owner>
     <tags>PotentialFluid 2D</tags>
@@ -279,7 +279,7 @@
   </case>
   <case branch_require="developer" id="CCD976D3A495190890BE750DE823FAC2" fail_accepted="1">
     <batch>batchs/PotentialFluid/potentialfluid_3d_NACA0012_calculate.bch</batch>
-    <help>only export file, without calculate, and using developer kratos version</help>
+    <help>calculate test. Known failure: pip does not install the Kratos application it needs (CompressiblePotentialFlowApplication), it needs a compiled Kratos</help>
     <name>potentialfluid_3d_NACA0012_calculate</name>
     <owner>fjgarate@cimne.upc.edu</owner>
     <tags>PotentialFluid 3D</tags>
@@ -463,6 +463,540 @@
       <check-1>[file size "[tester::get_tmp_folder]/pfemfluid_2d_waterdambreak_calculate.gid/pfemfluid_2d_waterdambreak_calculate.mdpa"]&gt;12000</check-1>
       <check-2>[file size "[tester::get_tmp_folder]/pfemfluid_2d_waterdambreak_calculate.gid/ProjectParameters.json"]&gt;7000</check-2>
       <check-3>[file size "[tester::get_tmp_folder]/pfemfluid_2d_waterdambreak_calculate.gid/PFEMFluidMaterials.json"]&gt;500</check-3>
+    </check>
+  </case>
+  <case branch_require="developer" id="D8A4B468BF824E6E31F8736CBB98AF2E">
+    <batch>batchs/CompressibleFluid/compressiblefluid_2d_sodshocktube_calculate.bch</batch>
+    <help>calculate test</help>
+    <name>compressiblefluid_2d_sodshocktube_calculate</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>CompressibleFluid 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/compressiblefluid_2d_sodshocktube_calculate.gid/compressiblefluid_2d_sodshocktube_calculate.mdpa"]&gt;7000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/compressiblefluid_2d_sodshocktube_calculate.gid/ProjectParameters.json"]&gt;5000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/compressiblefluid_2d_sodshocktube_calculate.gid/compressiblefluid_2d_sodshocktube_calculate.err"]&lt;1</check-3>
+      <check-4>[file size "[tester::get_tmp_folder]/compressiblefluid_2d_sodshocktube_calculate.gid/compressiblefluid_2d_sodshocktube_calculate.post.lst"]&gt;0</check-4>
+    </check>
+  </case>
+  <case branch_require="developer" id="5F0E31C03543480E2588CDBAF85F444E">
+    <batch>batchs/CompressibleFluid/compressiblefluid_2d_sodshocktube_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>compressiblefluid_2d_sodshocktube_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>CompressibleFluid 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/compressiblefluid_2d_sodshocktube_write.gid/compressiblefluid_2d_sodshocktube_write.mdpa"]&gt;7000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/compressiblefluid_2d_sodshocktube_write.gid/ProjectParameters.json"]&gt;5000</check-2>
+    </check>
+  </case>
+  <case branch_require="developer" id="171AEC458C1772A1AC4CB60C93AE9FCA">
+    <batch>batchs/CompressibleFluid/compressiblefluid_2d_step_calculate.bch</batch>
+    <help>calculate test</help>
+    <name>compressiblefluid_2d_step_calculate</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>CompressibleFluid 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/compressiblefluid_2d_step_calculate.gid/compressiblefluid_2d_step_calculate.mdpa"]&gt;14000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/compressiblefluid_2d_step_calculate.gid/ProjectParameters.json"]&gt;6000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/compressiblefluid_2d_step_calculate.gid/compressiblefluid_2d_step_calculate.err"]&lt;1</check-3>
+      <check-4>[file size "[tester::get_tmp_folder]/compressiblefluid_2d_step_calculate.gid/compressiblefluid_2d_step_calculate.post.lst"]&gt;0</check-4>
+    </check>
+  </case>
+  <case branch_require="developer" id="78EAAE5F869D85470FA092785CEA8B4A">
+    <batch>batchs/CompressibleFluid/compressiblefluid_2d_step_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>compressiblefluid_2d_step_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>CompressibleFluid 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/compressiblefluid_2d_step_write.gid/compressiblefluid_2d_step_write.mdpa"]&gt;14000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/compressiblefluid_2d_step_write.gid/ProjectParameters.json"]&gt;6000</check-2>
+    </check>
+  </case>
+  <case branch_require="developer" id="9F02D4AAB747248F49D5B4678CC33AC3">
+    <batch>batchs/CompressibleFluid/compressiblefluid_2d_wedge_calculate.bch</batch>
+    <help>calculate test</help>
+    <name>compressiblefluid_2d_wedge_calculate</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>CompressibleFluid 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/compressiblefluid_2d_wedge_calculate.gid/compressiblefluid_2d_wedge_calculate.mdpa"]&gt;20000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/compressiblefluid_2d_wedge_calculate.gid/ProjectParameters.json"]&gt;6000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/compressiblefluid_2d_wedge_calculate.gid/compressiblefluid_2d_wedge_calculate.err"]&lt;1</check-3>
+      <check-4>[file size "[tester::get_tmp_folder]/compressiblefluid_2d_wedge_calculate.gid/compressiblefluid_2d_wedge_calculate.post.lst"]&gt;0</check-4>
+    </check>
+  </case>
+  <case branch_require="developer" id="D93B8EE0A2EACB60868E76F48FDD407D">
+    <batch>batchs/CompressibleFluid/compressiblefluid_2d_wedge_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>compressiblefluid_2d_wedge_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>CompressibleFluid 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/compressiblefluid_2d_wedge_write.gid/compressiblefluid_2d_wedge_write.mdpa"]&gt;20000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/compressiblefluid_2d_wedge_write.gid/ProjectParameters.json"]&gt;6000</check-2>
+    </check>
+  </case>
+  <case branch_require="developer" id="7DEF81EFFB788A2B9E8011CCBC380C8F">
+    <batch>batchs/ConjugateHeatTransfer/conjugateheattransfer_2d_heatedsquare_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>conjugateheattransfer_2d_heatedsquare_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>ConjugateHeatTransfer 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/conjugateheattransfer_2d_heatedsquare_write.gid/conjugateheattransfer_2d_heatedsquare_write_Fluid.mdpa"]&gt;17000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/conjugateheattransfer_2d_heatedsquare_write.gid/conjugateheattransfer_2d_heatedsquare_write_Solid.mdpa"]&gt;10000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/conjugateheattransfer_2d_heatedsquare_write.gid/ProjectParameters.json"]&gt;12000</check-3>
+    </check>
+  </case>
+  <case branch_require="developer" id="2B1CB5A063EC81EE78C4D92D1701CC6D">
+    <batch>batchs/Fluid/fluid_2d_highrisebuilding_calculate.bch</batch>
+    <help>calculate test</help>
+    <name>fluid_2d_highrisebuilding_calculate</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>Fluid 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/fluid_2d_highrisebuilding_calculate.gid/fluid_2d_highrisebuilding_calculate.mdpa"]&gt;190000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/fluid_2d_highrisebuilding_calculate.gid/ProjectParameters.json"]&gt;5000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/fluid_2d_highrisebuilding_calculate.gid/fluid_2d_highrisebuilding_calculate.err"]&lt;1</check-3>
+      <check-4>[file size "[tester::get_tmp_folder]/fluid_2d_highrisebuilding_calculate.gid/fluid_2d_highrisebuilding_calculate.post.lst"]&gt;0</check-4>
+    </check>
+  </case>
+  <case branch_require="developer" id="5396E5C9C4B410DE5BD5B6E7B3BAFBB4">
+    <batch>batchs/Fluid/fluid_2d_highrisebuilding_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>fluid_2d_highrisebuilding_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>Fluid 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/fluid_2d_highrisebuilding_write.gid/fluid_2d_highrisebuilding_write.mdpa"]&gt;190000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/fluid_2d_highrisebuilding_write.gid/ProjectParameters.json"]&gt;5000</check-2>
+    </check>
+  </case>
+  <case branch_require="developer" id="F3E2B1575E8D43CF4AB0B9A3DFEF00F1">
+    <batch>batchs/Fluid/fluid_2d_liddrivencavity_calculate.bch</batch>
+    <help>calculate test</help>
+    <name>fluid_2d_liddrivencavity_calculate</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>Fluid 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/fluid_2d_liddrivencavity_calculate.gid/fluid_2d_liddrivencavity_calculate.mdpa"]&gt;700000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/fluid_2d_liddrivencavity_calculate.gid/ProjectParameters.json"]&gt;4500</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/fluid_2d_liddrivencavity_calculate.gid/fluid_2d_liddrivencavity_calculate.err"]&lt;1</check-3>
+      <check-4>[file size "[tester::get_tmp_folder]/fluid_2d_liddrivencavity_calculate.gid/fluid_2d_liddrivencavity_calculate.post.lst"]&gt;0</check-4>
+    </check>
+  </case>
+  <case branch_require="developer" id="CF4757B137F8CC2076F1AEEB600A8B8B">
+    <batch>batchs/Fluid/fluid_2d_liddrivencavity_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>fluid_2d_liddrivencavity_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>Fluid 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/fluid_2d_liddrivencavity_write.gid/fluid_2d_liddrivencavity_write.mdpa"]&gt;700000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/fluid_2d_liddrivencavity_write.gid/ProjectParameters.json"]&gt;4500</check-2>
+    </check>
+  </case>
+  <case branch_require="developer" id="44420B4F1623BCA51322A766B7536077">
+    <batch>batchs/FreeSurface/freesurface_2d_box_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>freesurface_2d_box_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>FreeSurface 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/freesurface_2d_box_write.gid/freesurface_2d_box_write.mdpa"]&gt;50000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/freesurface_2d_box_write.gid/ProjectParameters.json"]&gt;6000</check-2>
+    </check>
+  </case>
+  <case branch_require="developer" id="9C230D45465A97200713D619817FEDB3">
+    <batch>batchs/FreeSurface/freesurface_3d_box_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>freesurface_3d_box_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>FreeSurface 3D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/freesurface_3d_box_write.gid/freesurface_3d_box_write.mdpa"]&gt;300000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/freesurface_3d_box_write.gid/ProjectParameters.json"]&gt;6000</check-2>
+    </check>
+  </case>
+  <case branch_require="developer" id="F16B4E71B0BA7EF9B0E5DB92EC703B1F">
+    <batch>batchs/FSI/fsi_2d_highrisebuilding_calculate.bch</batch>
+    <help>calculate test</help>
+    <name>fsi_2d_highrisebuilding_calculate</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>FSI 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/fsi_2d_highrisebuilding_calculate.gid/fsi_2d_highrisebuilding_calculate_Fluid.mdpa"]&gt;180000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/fsi_2d_highrisebuilding_calculate.gid/fsi_2d_highrisebuilding_calculate_Structural.mdpa"]&gt;19000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/fsi_2d_highrisebuilding_calculate.gid/ProjectParameters.json"]&gt;9000</check-3>
+      <check-4>[file size "[tester::get_tmp_folder]/fsi_2d_highrisebuilding_calculate.gid/fsi_2d_highrisebuilding_calculate.err"]&lt;1</check-4>
+      <check-5>[file size "[tester::get_tmp_folder]/fsi_2d_highrisebuilding_calculate.gid/fsi_2d_highrisebuilding_calculate.post.lst"]&gt;0</check-5>
+    </check>
+  </case>
+  <case branch_require="developer" id="BE333FD818735570633A61075165A1C0">
+    <batch>batchs/FSI/fsi_2d_highrisebuilding_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>fsi_2d_highrisebuilding_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>FSI 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/fsi_2d_highrisebuilding_write.gid/fsi_2d_highrisebuilding_write_Fluid.mdpa"]&gt;180000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/fsi_2d_highrisebuilding_write.gid/fsi_2d_highrisebuilding_write_Structural.mdpa"]&gt;19000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/fsi_2d_highrisebuilding_write.gid/ProjectParameters.json"]&gt;9000</check-3>
+    </check>
+  </case>
+  <case branch_require="developer" id="4848AB988FC301E358E6FECEE99EF404">
+    <batch>batchs/GeoMechanics/geomechanics_2d_simple_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>geomechanics_2d_simple_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>GeoMechanics 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/geomechanics_2d_simple_write.gid/geomechanics_2d_simple_write.mdpa"]&gt;50000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/geomechanics_2d_simple_write.gid/ProjectParameters.json"]&gt;30000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/geomechanics_2d_simple_write.gid/StructuralMaterials.json"]&gt;1000</check-3>
+    </check>
+  </case>
+  <case branch_require="developer" id="AC3E8572FE4ACA3E08AC781BD2A020E6">
+    <batch>batchs/MPM/mpm_2d_cantileverbeam_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>mpm_2d_cantileverbeam_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>MPM 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/mpm_2d_cantileverbeam_write.gid/mpm_2d_cantileverbeam_write_Body.mdpa"]&gt;3400</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/mpm_2d_cantileverbeam_write.gid/mpm_2d_cantileverbeam_write_Grid.mdpa"]&gt;18000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/mpm_2d_cantileverbeam_write.gid/ProjectParameters.json"]&gt;5500</check-3>
+    </check>
+  </case>
+  <case branch_require="developer" id="3371E8E35782BB7B2FF50D168A93E93F">
+    <batch>batchs/MPM/mpm_2d_granularflow_calculate.bch</batch>
+    <help>calculate test</help>
+    <name>mpm_2d_granularflow_calculate</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>MPM 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/mpm_2d_granularflow_calculate.gid/mpm_2d_granularflow_calculate_Body.mdpa"]&gt;3000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/mpm_2d_granularflow_calculate.gid/mpm_2d_granularflow_calculate_Grid.mdpa"]&gt;12000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/mpm_2d_granularflow_calculate.gid/ProjectParameters.json"]&gt;5500</check-3>
+      <check-4>[file size "[tester::get_tmp_folder]/mpm_2d_granularflow_calculate.gid/mpm_2d_granularflow_calculate.err"]&lt;1</check-4>
+      <check-5>[file size "[tester::get_tmp_folder]/mpm_2d_granularflow_calculate.gid/mpm_2d_granularflow_calculate.post.lst"]&gt;0</check-5>
+    </check>
+  </case>
+  <case branch_require="developer" id="00E7B7E617E7397C148484F570CEB69E">
+    <batch>batchs/MPM/mpm_2d_granularflow_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>mpm_2d_granularflow_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>MPM 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/mpm_2d_granularflow_write.gid/mpm_2d_granularflow_write_Body.mdpa"]&gt;3000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/mpm_2d_granularflow_write.gid/mpm_2d_granularflow_write_Grid.mdpa"]&gt;12000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/mpm_2d_granularflow_write.gid/ProjectParameters.json"]&gt;5500</check-3>
+    </check>
+  </case>
+  <case branch_require="developer" id="4FCF2AA5CF91AFC083812D060B3EE96B">
+    <batch>batchs/MPM/mpm_2d_staticcantileverbeam_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>mpm_2d_staticcantileverbeam_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>MPM 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/mpm_2d_staticcantileverbeam_write.gid/mpm_2d_staticcantileverbeam_write_Body.mdpa"]&gt;8000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/mpm_2d_staticcantileverbeam_write.gid/mpm_2d_staticcantileverbeam_write_Grid.mdpa"]&gt;15000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/mpm_2d_staticcantileverbeam_write.gid/ProjectParameters.json"]&gt;6000</check-3>
+    </check>
+  </case>
+  <case branch_require="developer" id="FCDFFC8EC68069D5AB6FFD6B4AD7F6C7">
+    <batch>batchs/PfemFluid/pfemfluid_2d_dambreakfsi_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>pfemfluid_2d_dambreakfsi_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>PfemFluid 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/pfemfluid_2d_dambreakfsi_write.gid/pfemfluid_2d_dambreakfsi_write.mdpa"]&gt;9500</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/pfemfluid_2d_dambreakfsi_write.gid/ProjectParameters.json"]&gt;7000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/pfemfluid_2d_dambreakfsi_write.gid/PFEMFluidMaterials.json"]&gt;900</check-3>
+    </check>
+  </case>
+  <case branch_require="developer" id="1CB768C42FCAFB721843924AA562A5C3">
+    <batch>batchs/PfemFluid/pfemfluid_2d_waterdambreak_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>pfemfluid_2d_waterdambreak_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>PfemFluid 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/pfemfluid_2d_waterdambreak_write.gid/pfemfluid_2d_waterdambreak_write.mdpa"]&gt;8000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/pfemfluid_2d_waterdambreak_write.gid/ProjectParameters.json"]&gt;5000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/pfemfluid_2d_waterdambreak_write.gid/PFEMFluidMaterials.json"]&gt;500</check-3>
+    </check>
+  </case>
+  <case branch_require="developer" id="9A10684D130CDE8F317A89C7321AF1F2">
+    <batch>batchs/PfemMelting/pfemmelting_3d_cube_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>pfemmelting_3d_cube_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>PfemMelting 3D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/pfemmelting_3d_cube_write.gid/pfemmelting_3d_cube_write.mdpa"]&gt;120000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/pfemmelting_3d_cube_write.gid/ProjectParameters.json"]&gt;5000</check-2>
+    </check>
+  </case>
+  <case branch_require="developer" id="D40EF1F5BFFA25D072922751C44444B7">
+    <batch>batchs/ShallowWater/shallowwater_2d_dambreak_calculate.bch</batch>
+    <help>calculate test</help>
+    <name>shallowwater_2d_dambreak_calculate</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>ShallowWater 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/shallowwater_2d_dambreak_calculate.gid/shallowwater_2d_dambreak_calculate.mdpa"]&gt;9500</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/shallowwater_2d_dambreak_calculate.gid/ProjectParameters.json"]&gt;5500</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/shallowwater_2d_dambreak_calculate.gid/TopographyMaterials.json"]&gt;270</check-3>
+      <check-4>[file size "[tester::get_tmp_folder]/shallowwater_2d_dambreak_calculate.gid/shallowwater_2d_dambreak_calculate.err"]&lt;1</check-4>
+      <check-5>[file size "[tester::get_tmp_folder]/shallowwater_2d_dambreak_calculate.gid/shallowwater_2d_dambreak_calculate.post.lst"]&gt;0</check-5>
+    </check>
+  </case>
+  <case branch_require="developer" id="5AB13E7886E333AA6B02CB85D59A86A9">
+    <batch>batchs/ShallowWater/shallowwater_2d_dambreak_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>shallowwater_2d_dambreak_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>ShallowWater 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/shallowwater_2d_dambreak_write.gid/shallowwater_2d_dambreak_write.mdpa"]&gt;9500</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/shallowwater_2d_dambreak_write.gid/ProjectParameters.json"]&gt;5500</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/shallowwater_2d_dambreak_write.gid/TopographyMaterials.json"]&gt;270</check-3>
+    </check>
+  </case>
+  <case branch_require="developer" id="38B55BF76FED5EEDB273F4EE0D3AFEA8">
+    <batch>batchs/ShallowWater/shallowwater_2d_hydraulicjump_calculate.bch</batch>
+    <help>calculate test</help>
+    <name>shallowwater_2d_hydraulicjump_calculate</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>ShallowWater 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/shallowwater_2d_hydraulicjump_calculate.gid/shallowwater_2d_hydraulicjump_calculate.mdpa"]&gt;6000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/shallowwater_2d_hydraulicjump_calculate.gid/ProjectParameters.json"]&gt;5000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/shallowwater_2d_hydraulicjump_calculate.gid/TopographyMaterials.json"]&gt;270</check-3>
+      <check-4>[file size "[tester::get_tmp_folder]/shallowwater_2d_hydraulicjump_calculate.gid/shallowwater_2d_hydraulicjump_calculate.err"]&lt;1</check-4>
+      <check-5>[file size "[tester::get_tmp_folder]/shallowwater_2d_hydraulicjump_calculate.gid/shallowwater_2d_hydraulicjump_calculate.post.lst"]&gt;0</check-5>
+    </check>
+  </case>
+  <case branch_require="developer" id="32EF434E337F155A0E01FF3A11E5CFDF">
+    <batch>batchs/ShallowWater/shallowwater_2d_hydraulicjump_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>shallowwater_2d_hydraulicjump_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>ShallowWater 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/shallowwater_2d_hydraulicjump_write.gid/shallowwater_2d_hydraulicjump_write.mdpa"]&gt;6000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/shallowwater_2d_hydraulicjump_write.gid/ProjectParameters.json"]&gt;5000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/shallowwater_2d_hydraulicjump_write.gid/TopographyMaterials.json"]&gt;270</check-3>
+    </check>
+  </case>
+  <case branch_require="developer" id="F59C126CC1E9C9CDB118958192EB02B8">
+    <batch>batchs/Structural/structural_2d_incompressiblecookmembrane_calculate.bch</batch>
+    <help>calculate test</help>
+    <name>structural_2d_incompressiblecookmembrane_calculate</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>Structural 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/structural_2d_incompressiblecookmembrane_calculate.gid/structural_2d_incompressiblecookmembrane_calculate.mdpa"]&gt;310000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/structural_2d_incompressiblecookmembrane_calculate.gid/ProjectParameters.json"]&gt;4300</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/structural_2d_incompressiblecookmembrane_calculate.gid/structural_2d_incompressiblecookmembrane_calculate.err"]&lt;1</check-3>
+      <check-4>[file size "[tester::get_tmp_folder]/structural_2d_incompressiblecookmembrane_calculate.gid/structural_2d_incompressiblecookmembrane_calculate.post.lst"]&gt;0</check-4>
+    </check>
+  </case>
+  <case branch_require="developer" id="7D9C45DB54BB5D0B0A9F00D45EA8B743">
+    <batch>batchs/Structural/structural_2d_incompressiblecookmembrane_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>structural_2d_incompressiblecookmembrane_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>Structural 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/structural_2d_incompressiblecookmembrane_write.gid/structural_2d_incompressiblecookmembrane_write.mdpa"]&gt;310000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/structural_2d_incompressiblecookmembrane_write.gid/ProjectParameters.json"]&gt;4300</check-2>
+    </check>
+  </case>
+  <case branch_require="developer" id="A2C219669A62A3485C44F72480CF717A">
+    <batch>batchs/Structural/structural_3d_incompressiblecookmembrane_calculate.bch</batch>
+    <help>calculate test</help>
+    <name>structural_3d_incompressiblecookmembrane_calculate</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>Structural 3D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/structural_3d_incompressiblecookmembrane_calculate.gid/structural_3d_incompressiblecookmembrane_calculate.mdpa"]&gt;890000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/structural_3d_incompressiblecookmembrane_calculate.gid/ProjectParameters.json"]&gt;4700</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/structural_3d_incompressiblecookmembrane_calculate.gid/structural_3d_incompressiblecookmembrane_calculate.err"]&lt;1</check-3>
+      <check-4>[file size "[tester::get_tmp_folder]/structural_3d_incompressiblecookmembrane_calculate.gid/structural_3d_incompressiblecookmembrane_calculate.post.lst"]&gt;0</check-4>
+    </check>
+  </case>
+  <case branch_require="developer" id="B108807E0C11E0C01680E254B9F8E5F3">
+    <batch>batchs/Structural/structural_3d_incompressiblecookmembrane_write.bch</batch>
+    <help>only export file, without calculate</help>
+    <name>structural_3d_incompressiblecookmembrane_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>Structural 3D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/structural_3d_incompressiblecookmembrane_write.gid/structural_3d_incompressiblecookmembrane_write.mdpa"]&gt;890000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/structural_3d_incompressiblecookmembrane_write.gid/ProjectParameters.json"]&gt;4700</check-2>
+    </check>
+  </case>
+  <case branch_require="developer" id="3D3A858F74DD57EB976980215A4B2E25" fail_accepted="1">
+    <batch>batchs/ConjugateHeatTransfer/conjugateheattransfer_2d_heatedsquare_calculate.bch</batch>
+    <help>calculate test. Known failure: fails in GiDInterface master: Kratos stops, the example applies Outlet, a line condition, to a point (fixed in branch fix/example-calculations)</help>
+    <name>conjugateheattransfer_2d_heatedsquare_calculate</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>ConjugateHeatTransfer 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/conjugateheattransfer_2d_heatedsquare_calculate.gid/conjugateheattransfer_2d_heatedsquare_calculate_Fluid.mdpa"]&gt;17000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/conjugateheattransfer_2d_heatedsquare_calculate.gid/conjugateheattransfer_2d_heatedsquare_calculate_Solid.mdpa"]&gt;10000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/conjugateheattransfer_2d_heatedsquare_calculate.gid/ProjectParameters.json"]&gt;12000</check-3>
+      <check-4>[file size "[tester::get_tmp_folder]/conjugateheattransfer_2d_heatedsquare_calculate.gid/conjugateheattransfer_2d_heatedsquare_calculate.err"]&lt;1</check-4>
+      <check-5>[file size "[tester::get_tmp_folder]/conjugateheattransfer_2d_heatedsquare_calculate.gid/conjugateheattransfer_2d_heatedsquare_calculate.post.lst"]&gt;0</check-5>
+    </check>
+  </case>
+  <case branch_require="developer" id="0C218B7BB6F3B0CD396D8A1D59C122DD" fail_accepted="1">
+    <batch>batchs/DEMPFEM/dempfem_3d_innersphere_write.bch</batch>
+    <help>only export file, without calculate. Known failure: fails in GiDInterface master: ProjectParameters.json is written empty (fixed in branch fix/audit-bugs)</help>
+    <name>dempfem_3d_innersphere_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>DEMPFEM 3D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/dempfem_3d_innersphere_write.gid/dempfem_3d_innersphere_write.mdpa"]&gt;300000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/dempfem_3d_innersphere_write.gid/dempfem_3d_innersphere_writeDEM.mdpa"]&gt;700</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/dempfem_3d_innersphere_write.gid/ProjectParameters.json"]&gt;5000</check-3>
+      <check-4>[file size "[tester::get_tmp_folder]/dempfem_3d_innersphere_write.gid/ProjectParametersDEM.json"]&gt;7000</check-4>
+    </check>
+  </case>
+  <case branch_require="developer" id="D7C775F099207FB7D3C3A0153C58F0DE" fail_accepted="1">
+    <batch>batchs/GeoMechanics/geomechanics_2d_simple_calculate.bch</batch>
+    <help>calculate test. Known failure: fails in GiDInterface master: the multistage ProjectParameters.json does not match MainKratos.py nor Kratos 10.4.3 (analysis stage, orchestrator and solver settings)</help>
+    <name>geomechanics_2d_simple_calculate</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>GeoMechanics 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/geomechanics_2d_simple_calculate.gid/geomechanics_2d_simple_calculate.mdpa"]&gt;50000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/geomechanics_2d_simple_calculate.gid/ProjectParameters.json"]&gt;30000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/geomechanics_2d_simple_calculate.gid/StructuralMaterials.json"]&gt;1000</check-3>
+      <check-4>[file size "[tester::get_tmp_folder]/geomechanics_2d_simple_calculate.gid/geomechanics_2d_simple_calculate.err"]&lt;1</check-4>
+      <check-5>[file size "[tester::get_tmp_folder]/geomechanics_2d_simple_calculate.gid/geomechanics_2d_simple_calculate.post.lst"]&gt;0</check-5>
+    </check>
+  </case>
+  <case branch_require="developer" id="1093C76539E6D9E8F8A95D329A00D438" fail_accepted="1">
+    <batch>batchs/MPM/mpm_2d_cantileverbeam_calculate.bch</batch>
+    <help>calculate test. Known failure: fails in GiDInterface master: Kratos stops, the example sets OutputControlType to wtep instead of time (fixed in branch fix/example-calculations)</help>
+    <name>mpm_2d_cantileverbeam_calculate</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>MPM 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/mpm_2d_cantileverbeam_calculate.gid/mpm_2d_cantileverbeam_calculate_Body.mdpa"]&gt;3400</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/mpm_2d_cantileverbeam_calculate.gid/mpm_2d_cantileverbeam_calculate_Grid.mdpa"]&gt;18000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/mpm_2d_cantileverbeam_calculate.gid/ProjectParameters.json"]&gt;5500</check-3>
+      <check-4>[file size "[tester::get_tmp_folder]/mpm_2d_cantileverbeam_calculate.gid/mpm_2d_cantileverbeam_calculate.err"]&lt;1</check-4>
+      <check-5>[file size "[tester::get_tmp_folder]/mpm_2d_cantileverbeam_calculate.gid/mpm_2d_cantileverbeam_calculate.post.lst"]&gt;0</check-5>
+    </check>
+  </case>
+  <case branch_require="developer" id="56FCDFEADAFB0DAE96A88AF6B5F69C06" fail_accepted="1">
+    <batch>batchs/MPM/mpm_2d_staticcantileverbeam_calculate.bch</batch>
+    <help>calculate test. Known failure: fails in GiDInterface master: Kratos stops, VELOCITY is written as output of a Static analysis (fixed in branch fix/example-calculations)</help>
+    <name>mpm_2d_staticcantileverbeam_calculate</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>MPM 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/mpm_2d_staticcantileverbeam_calculate.gid/mpm_2d_staticcantileverbeam_calculate_Body.mdpa"]&gt;8000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/mpm_2d_staticcantileverbeam_calculate.gid/mpm_2d_staticcantileverbeam_calculate_Grid.mdpa"]&gt;15000</check-2>
+      <check-3>[file size "[tester::get_tmp_folder]/mpm_2d_staticcantileverbeam_calculate.gid/ProjectParameters.json"]&gt;6000</check-3>
+      <check-4>[file size "[tester::get_tmp_folder]/mpm_2d_staticcantileverbeam_calculate.gid/mpm_2d_staticcantileverbeam_calculate.err"]&lt;1</check-4>
+      <check-5>[file size "[tester::get_tmp_folder]/mpm_2d_staticcantileverbeam_calculate.gid/mpm_2d_staticcantileverbeam_calculate.post.lst"]&gt;0</check-5>
+    </check>
+  </case>
+  <case branch_require="developer" id="9B084E5A4C68C82B18D7742883AA9AC3" fail_accepted="1">
+    <batch>batchs/PfemThermic/pfemthermic_2d_thermicconvection_write.bch</batch>
+    <help>only export file, without calculate. Known failure: fails in GiDInterface master: condition INLET asks for AssignInletProcess, which PfemThermic does not have (fixed in branch fix/audit-bugs)</help>
+    <name>pfemthermic_2d_thermicconvection_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>PfemThermic 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/pfemthermic_2d_thermicconvection_write.gid/pfemthermic_2d_thermicconvection_write.mdpa"]&gt;33000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/pfemthermic_2d_thermicconvection_write.gid/ProjectParameters.json"]&gt;11000</check-2>
+    </check>
+  </case>
+  <case branch_require="developer" id="6D061BE3373DCA27839F4F8B0BA6319A" fail_accepted="1">
+    <batch>batchs/PfemThermic/pfemthermic_2d_thermiccubedrop_write.bch</batch>
+    <help>only export file, without calculate. Known failure: fails in GiDInterface master: condition INLET asks for AssignInletProcess, which PfemThermic does not have (fixed in branch fix/audit-bugs)</help>
+    <name>pfemthermic_2d_thermiccubedrop_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>PfemThermic 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/pfemthermic_2d_thermiccubedrop_write.gid/pfemthermic_2d_thermiccubedrop_write.mdpa"]&gt;20000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/pfemthermic_2d_thermiccubedrop_write.gid/ProjectParameters.json"]&gt;9000</check-2>
+    </check>
+  </case>
+  <case branch_require="developer" id="EF85374999EC229AF45FB3A7117A5B07" fail_accepted="1">
+    <batch>batchs/PfemThermic/pfemthermic_2d_thermicdambreakfsi_write.bch</batch>
+    <help>only export file, without calculate. Known failure: fails in GiDInterface master: condition INLET asks for AssignInletProcess, which PfemThermic does not have (fixed in branch fix/audit-bugs)</help>
+    <name>pfemthermic_2d_thermicdambreakfsi_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>PfemThermic 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/pfemthermic_2d_thermicdambreakfsi_write.gid/pfemthermic_2d_thermicdambreakfsi_write.mdpa"]&gt;11000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/pfemthermic_2d_thermicdambreakfsi_write.gid/ProjectParameters.json"]&gt;9000</check-2>
+    </check>
+  </case>
+  <case branch_require="developer" id="3959D2DA84EB601D2B010D3B85FAC65F" fail_accepted="1">
+    <batch>batchs/PfemThermic/pfemthermic_2d_thermicfluiddrop_write.bch</batch>
+    <help>only export file, without calculate. Known failure: fails in GiDInterface master: condition INLET asks for AssignInletProcess, which PfemThermic does not have (fixed in branch fix/audit-bugs)</help>
+    <name>pfemthermic_2d_thermicfluiddrop_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>PfemThermic 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/pfemthermic_2d_thermicfluiddrop_write.gid/pfemthermic_2d_thermicfluiddrop_write.mdpa"]&gt;22000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/pfemthermic_2d_thermicfluiddrop_write.gid/ProjectParameters.json"]&gt;8000</check-2>
+    </check>
+  </case>
+  <case branch_require="developer" id="3D9E8F78A60CCADF353A57E15F0A85E0" fail_accepted="1">
+    <batch>batchs/PfemThermic/pfemthermic_2d_thermicsloshing_write.bch</batch>
+    <help>only export file, without calculate. Known failure: fails in GiDInterface master: condition INLET asks for AssignInletProcess, which PfemThermic does not have (fixed in branch fix/audit-bugs)</help>
+    <name>pfemthermic_2d_thermicsloshing_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>PfemThermic 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/pfemthermic_2d_thermicsloshing_write.gid/pfemthermic_2d_thermicsloshing_write.mdpa"]&gt;19000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/pfemthermic_2d_thermicsloshing_write.gid/ProjectParameters.json"]&gt;7000</check-2>
+    </check>
+  </case>
+  <case branch_require="developer" id="BFA11FBE45DB655F7D459BFEAAAE0D9C" fail_accepted="1">
+    <batch>batchs/PfemThermic/pfemthermic_2d_thermicsloshingconvection_write.bch</batch>
+    <help>only export file, without calculate. Known failure: fails in GiDInterface master: condition INLET asks for AssignInletProcess, which PfemThermic does not have (fixed in branch fix/audit-bugs)</help>
+    <name>pfemthermic_2d_thermicsloshingconvection_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>PfemThermic 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/pfemthermic_2d_thermicsloshingconvection_write.gid/pfemthermic_2d_thermicsloshingconvection_write.mdpa"]&gt;20000</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/pfemthermic_2d_thermicsloshingconvection_write.gid/ProjectParameters.json"]&gt;12000</check-2>
+    </check>
+  </case>
+  <case branch_require="developer" id="8AD047C7A90E85819A7758C8B71E0442" fail_accepted="1">
+    <batch>batchs/Structural/structural_2d_trusscantilever_write.bch</batch>
+    <help>only export file, without calculate. Known failure: GiD crashes at random when it meshes lines of a group in parallel. Seen in GiD 17.1 to 17.5, not in 18.0 and 18.2</help>
+    <name>structural_2d_trusscantilever_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>Structural 2D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/structural_2d_trusscantilever_write.gid/structural_2d_trusscantilever_write.mdpa"]&gt;1900</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/structural_2d_trusscantilever_write.gid/ProjectParameters.json"]&gt;4900</check-2>
+    </check>
+  </case>
+  <case branch_require="developer" id="4F070FF6F3B5DB69FCAC8E7F2C1CAFED" fail_accepted="1">
+    <batch>batchs/Structural/structural_3d_trusscantilever_write.bch</batch>
+    <help>only export file, without calculate. Known failure: GiD crashes at random when it meshes lines of a group in parallel. Seen in GiD 17.1 to 17.5, not in 18.0 and 18.2</help>
+    <name>structural_3d_trusscantilever_write</name>
+    <owner>fjgarate@cimne.upc.edu</owner>
+    <tags>Structural 3D Production</tags>
+    <check>
+      <check-1>[file size "[tester::get_tmp_folder]/structural_3d_trusscantilever_write.gid/structural_3d_trusscantilever_write.mdpa"]&gt;1900</check-1>
+      <check-2>[file size "[tester::get_tmp_folder]/structural_3d_trusscantilever_write.gid/ProjectParameters.json"]&gt;4900</check-2>
     </check>
   </case>
 </cases>
