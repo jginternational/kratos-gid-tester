@@ -5,7 +5,7 @@ setlocal EnableDelayedExpansion
 rem do not echo every command
 @echo off
 
-set version="10.4.1"
+set version="10.4.3"
 
 echo "Deploying kratos-tester:%version%"
 
