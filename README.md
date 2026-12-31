@@ -72,7 +72,7 @@ Both options write to `output/` (or `OUTPUT_DIR`):
 
 - `summary.md` / `summary.json` — status and time per case; for each failing case, the Tcl error reported by the tester, the failed checks, the list of files produced and the tail of its `.err` and `.info`.
 - `results.xml` — xunit report.
-- `gid.log` — output of the tester process.
+- `gid.log` — output of the tester process, with the case name added next to each id.
 - `models/<case>/` — files produced by each case (meshes, results and files over 20 MB are skipped).
 
 ## CI

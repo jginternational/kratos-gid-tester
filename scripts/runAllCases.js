@@ -10,7 +10,7 @@
 // Outputs in OUTPUT_DIR:
 //   results.xml       xunit report from the tester
 //   summary.md/.json  one entry per case: status, time, Tcl error, failed checks
-//   gid.log           stdout/stderr of the tester process
+//   gid.log           stdout/stderr of the tester process, with case names added to the ids
 //   models/<case>/    files produced by each case (big meshes/results skipped)
 
 const crypto = require('crypto');
@@ -18,6 +18,7 @@ const fs = require('fs');
 const fsExtra = require('fs-extra');
 const os = require('os');
 const path = require('path');
+const readline = require('readline');
 const { spawn } = require('child_process');
 const xml2js = require('xml2js');
 
@@ -241,6 +242,11 @@ function printFailure(r) {
     show('.err (tail)', r.model.err_tail);
 }
 
+// The tester only prints case ids: "case 1 of 4: <id> 0 ok" -> "case 1 of 4: <id> (<name>) 0 ok"
+function addCaseNames(line, names) {
+    return line.replace(/\b[0-9A-F]{32}\b/g, id => names.has(id) ? `${id} (${names.get(id)})` : id);
+}
+
 function replaceLaunchBat() {
     // In Docker, run Kratos with GiD's python through our own launcher
     const source = path.join(repo_dir, 'scripts', 'dockerlauncher.bat');
@@ -264,9 +270,15 @@ function main() {
 
     const t_start = Date.now() - 1000;
     const gid_log = fs.createWriteStream(path.join(output_dir, 'gid.log'));
+    const names = new Map(cases.map(c => [c.id, c.name]));
     const gid = spawn(exe, args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] });
     for (const stream of [gid.stdout, gid.stderr]) {
-        stream.on('data', d => { process.stdout.write(d); gid_log.write(d); });
+        // Line by line, so an id is never split between two chunks
+        readline.createInterface({ input: stream, crlfDelay: Infinity }).on('line', line => {
+            const text = addCaseNames(line, names) + '\n';
+            process.stdout.write(text);
+            gid_log.write(text);
+        });
     }
 
     gid.on('close', code => {
