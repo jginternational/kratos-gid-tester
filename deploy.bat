@@ -11,7 +11,7 @@ echo "Deploying kratos-tester:%version%"
 
 git tag -f %version%
 git push --tags --force
-docker build -t kratos-tester:latest -t kratos-tester:%version% .
+docker build --no-cache -t kratos-tester:latest -t kratos-tester:%version% .
 
 if %errorlevel% neq 0 (
     echo Error: Docker build failed.
